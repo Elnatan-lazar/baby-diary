@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>היומן של הקטנה</title>
+<meta name="description" content="יומן יומי פשוט להנקות, חיתולים, בקבוקים ושינה">
+<meta name="theme-color" content="#f9c9b6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4a2733" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="היומן">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="blanket">
+  <div class="wrap">
+    <h1>היומן של הקטנה</h1>
+    <nav class="days" aria-label="מעבר בין ימים">
+      <button id="prev" class="round" aria-label="היום הקודם"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="day">
+        <strong id="dayName" aria-live="polite"></strong>
+        <span id="dayDate"></span>
+        <input id="jump" type="date" aria-label="בחירת תאריך">
+      </div>
+      <button id="next" class="round" aria-label="היום הבא"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </nav>
+    <button id="today" class="pill" hidden>חזרה להיום</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="last" class="last"></p>
+  <section id="tiles" class="tiles" aria-label="רישום חדש"></section>
+  <section aria-labelledby="logTitle">
+    <div class="logHead">
+      <h2 id="logTitle">מה היה ביום הזה</h2>
+      <button id="share" class="link">שיתוף היום</button>
+    </div>
+    <ol id="log" class="log"></ol>
+    <p id="empty" class="empty" hidden></p>
+  </section>
+  <footer>
+    <p>הרישומים נשמרים רק במכשיר הזה.</p>
+    <button id="backup" class="link">שמירת גיבוי</button>
+    <button id="restore" class="link">שחזור מגיבוי</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </footer>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <form method="dialog" id="form">
+    <div class="sheetHead">
+      <span id="sheetIcon" class="icon"></span>
+      <h2 id="sheetTitle" tabindex="-1" autofocus></h2>
+      <button type="button" id="close" class="round" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheetBody">
+      <fieldset>
+        <legend id="timeLegend">מתי?</legend>
+        <div class="clock">
+          <button type="button" class="round" data-step="-5" aria-label="5 דקות אחורה">−5</button>
+          <div class="timeBox"><b id="timeText" aria-hidden="true"></b><span id="timeDay"></span><input id="time" type="time" required aria-label="שעה"></div>
+          <button type="button" class="round" data-step="5" aria-label="5 דקות קדימה">+5</button>
+        </div>
+        <div id="quick" class="chips"></div>
+      </fieldset>
+      <div id="groups"></div>
+    </div>
+    <div class="sheetFoot">
+      <button type="submit" id="save" class="primary">שמירה</button>
+      <button type="button" id="del" class="link danger">מחיקה</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status"><span></span><button id="undo" hidden>ביטול</button></div>
+<script src="app.js"></script>
+</body>
+</html>
